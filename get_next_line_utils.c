@@ -6,11 +6,10 @@
 /*   By: ababkar <ababkar@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 12:06:57 by ababkar           #+#    #+#             */
-/*   Updated: 2026/11/30 12:13:55 by ababkar          ###   ########.fr       */
+/*   Updated: 2026/12/03 10:01:30 by ababkar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdlib.h>
 
 size_t	ft_strlen(const char *s)
 {
@@ -23,7 +22,6 @@ size_t	ft_strlen(const char *s)
 		i++;
 	return (i);
 }
-
 char	*ft_strjoin(char const *s1, char const *s2)
 {
 	size_t	i;
@@ -77,10 +75,26 @@ char *extract_line(const char *stash, int pos)
 	char *ptr = malloc(pos + 2);
 	if(ptr == NULL)
 		return NULL;
-	while (i <)
+	while (i < pos)
 	{
 		ptr[i] = stash[i];
 		i++;	
+	}
+	ptr[i+1] = '\0';
+	return ptr;
+}
+char *stash_rest(const char *stash, int pos)
+{
+	size_t stash_len = ft_strlen(stash); 
+	int start = pos + 1;
+	int i = 0;
+	char *ptr = malloc(stash_len - start + 1);
+	if(ptr == NULL)
+		return NULL;
+	while ((start + i) < stash_len)
+	{
+		ptr[i] = stash[start + i];
+		i++;
 	}
 	ptr[i] = '\0';
 	return ptr;
